@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu khảo sát nhu cầu · Lớp Giao tiếp · Ms. Thủy Tiên</title>
+<style>
+/* ======================================================================
+   CÀI ĐẶT: dán URL Web App của Google Apps Script vào dòng SCRIPT_URL
+   bên dưới (trong thẻ <script> ở cuối file).
+   ====================================================================== */
+:root{--navy:#023B47;--teal:#0E8A8A;--teal-l:#E6F2F3;--ink:#1d2b30;--mute:#6b7c82;--line:#d6e2e4;--bg:#f4f8f8;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+header.top{background:var(--navy);color:#fff;padding:22px 16px 18px;text-align:center}
+header.top h1{margin:0;font-size:22px;letter-spacing:.3px}
+header.top .sub{opacity:.8;font-style:italic;font-size:14px;margin-top:4px}
+.progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.bar{flex:1;height:8px;background:var(--teal-l);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+main{max-width:780px;margin:0 auto;padding:16px 12px 60px}
+.intro{background:#fff;border-left:4px solid var(--teal);padding:14px 16px;border-radius:8px;font-size:15px;color:#33474d;margin-bottom:18px}
+.warn{background:#fff4e5;border:1px solid #f0b46a;color:#7a4a00;padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:14px}
+section.part{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:18px;overflow:hidden}
+section.part>h2{margin:0;background:var(--navy);color:#fff;font-size:16px;padding:11px 16px;letter-spacing:.3px}
+section.part .note{padding:10px 16px 0;font-size:14px;color:var(--mute);font-style:italic}
+.q{padding:14px 16px;border-bottom:1px solid #edf2f3}
+.q:last-child{border-bottom:none}
+.q>label.t,.q>.t{display:block;font-weight:600;margin-bottom:8px}
+.q .n{color:var(--teal);margin-right:4px}
+.q .hint{display:block;font-weight:400;font-style:italic;color:var(--mute);font-size:13px;margin-top:2px}
+.q .req{color:var(--err)}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fbfdfd;transition:border .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+textarea{min-height:76px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 12px}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:15px;background:#fbfdfd;user-select:none}
+.opt input{margin-top:4px;accent-color:var(--teal);width:17px;height:17px;flex:none}
+.opt:has(input:checked){border-color:var(--teal);background:var(--teal-l)}
+.opt .star{margin-left:auto;border:none;background:none;font-size:18px;color:#c9d3d5;cursor:pointer;padding:0 2px;line-height:1}
+.opt .star.on{color:#f2a900}
+.other{margin-top:6px}
+.grid .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-bottom:1px dashed #e3eaeb}
+.grid .row:last-child{border-bottom:none}
+.grid .rl{flex:1 1 220px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:5px 10px;border:1.5px solid var(--line);border-radius:20px;font-size:13px;cursor:pointer;background:#fbfdfd;min-width:34px;text-align:center}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--navy)}
+.day .slot{display:grid;grid-template-columns:190px 1fr;gap:8px;margin-bottom:8px;align-items:start}
+.day .slot b{background:var(--teal-l);padding:9px 10px;border-radius:8px;font-size:14px}
+@media(max-width:560px){.day .slot{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+.submit{text-align:center;margin-top:10px}
+.submit button{font:inherit;font-weight:700;font-size:17px;background:var(--teal);color:#fff;border:none;padding:14px 38px;border-radius:30px;cursor:pointer;box-shadow:0 3px 10px rgba(14,138,138,.3)}
+.submit button:disabled{opacity:.6;cursor:wait}
+.submit .msg{margin-top:10px;font-size:14px;color:var(--err);min-height:20px}
+.invalid{border-color:var(--err)!important}
+.done{display:none;background:#fff;border-radius:12px;padding:40px 20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.done h2{color:var(--teal);margin-top:0}
+.saved{font-size:12px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px 10px 30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>PHIẾU KHẢO SÁT NHU CẦU HỌC VIÊN LỚP TIẾNG ANH GIAO TIẾP</h1>
+  <div class="sub">Learner Needs Analysis · Ms. Thủy Tiên · 0388929741</div>
+</header>
+<div class="progress"><span id="pct">0%</span><div class="bar"><i id="barfill"></i></div><span class="saved" id="saved"></span></div>
+<main>
+  <div id="cfgwarn" class="warn" style="display:none">⚠️ <b>Dành cho giáo viên:</b> chưa dán URL Google Apps Script vào biến <code>SCRIPT_URL</code> trong file này, nên phiếu chưa gửi được về Google Sheet. Xem file hướng dẫn kèm theo.</div>
+  <div class="intro">Chào bạn! Để cô chọn chủ đề, hoạt động trên lớp và bài tập phù hợp với cả lớp và sát với công việc, cuộc sống hằng ngày của bạn, bạn vui lòng dành khoảng <b>20–25 phút</b> trả lời các câu hỏi dưới đây. Bạn trả lời bằng tiếng Việt (trừ Phần I). Không có câu trả lời đúng hay sai, bạn trả lời càng cụ thể thì bài học càng hữu ích. Câu trả lời được <b>tự lưu trên máy</b>, nên bạn có thể làm dở rồi mở lại làm tiếp. Thông tin chỉ dùng để thiết kế bài học và được giữ kín.</div>
+  <form id="f" novalidate></form>
+  <div class="done" id="done">
+    <h2>🌟 Cảm ơn bạn đã gửi phiếu!</h2>
+    <p>Cô đã nhận được câu trả lời của bạn. Cô sẽ dựa vào phiếu của bạn và các bạn trong lớp để chọn chủ đề, hoạt động và bài tập cho các buổi học tới.</p>
+    <p>Nếu tiện, bạn ghi âm đọc lại phần trả lời ở Phần I (1–2 phút) và gửi qua Zalo cho cô nhé: <b>0388929741</b>.</p>
+  </div>
+</main>
+<footer>© Ms. Thủy Tiên · 0388929741 · Lớp tiếng Anh giao tiếp</footer>
+
+<script>
+// ===================== CÀI ĐẶT =====================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5K8mWeSW7ksaA_iplSHyDZytZ6_ntOyBdBGcp31AZomhlyHU7KeINOY8X-jRBXlSxkA/exec";   // ← dán URL Web App (https://script.google.com/macros/s/.../exec) vào giữa hai dấu ""
+// ===================================================
+
+/* Mỗi câu: id, col (tên cột trên Sheet), t (câu hỏi), type, ...
+   type: text | area | checks | radio | grid | day */
+const OTHER = "Khác";
+const PARTS = [
+ {title:"PHẦN A · THÔNG TIN CHUNG", qs:[
+  {id:"name", col:"A1. Họ tên", t:"Họ và tên / Tên bạn muốn cô gọi trong lớp (có tên tiếng Anh không?)", type:"text", req:true},
+  {id:"born", col:"A2. Năm sinh · Nơi sống/làm việc", t:"Năm sinh · Nơi đang sống/làm việc", type:"text"},
+  {id:"phone", col:"A3. SĐT / Zalo", t:"Số điện thoại / Zalo", type:"tel", req:true},
+  {id:"email", col:"A3b. Email", t:"Email", type:"email", nonum:true},
+  {id:"cls", col:"A4. Lớp đang học", t:"Bạn đang học (hoặc sắp học) lớp nào? Ghi tên lớp hoặc lịch học (VD: Tối 2-4-6, 19h30)", type:"text", req:true},
+ ]},
+ {title:"PHẦN B · CÔNG VIỆC & NGÀNH NGHỀ", qs:[
+  {id:"status", col:"B5. Tình trạng hiện tại", t:"Hiện tại bạn đang:", type:"radio", other:true,
+   opts:["Đi làm toàn thời gian","Đi làm bán thời gian / freelance","Tự kinh doanh / chủ doanh nghiệp","Sinh viên","Đang tìm việc / chuyển việc","Nghỉ hưu / ở nhà"]},
+  {id:"industry", col:"B6. Ngành · Công ty", t:"Bạn làm trong ngành/lĩnh vực nào? Tên công ty (nếu tiện chia sẻ) và loại hình công ty (Việt Nam, nước ngoài, liên doanh…)", type:"area"},
+  {id:"position", col:"B7. Chức danh · Thâm niên", t:"Chức danh / vị trí của bạn là gì? Bạn làm vị trí này được bao lâu?", type:"text"},
+  {id:"tasks", col:"B8. Nhiệm vụ chính", t:"Mô tả ngắn 3–5 nhiệm vụ chính trong công việc của bạn", hint:"VD: lập báo cáo doanh số, gặp khách hàng, quản lý nhóm 5 người…", type:"area"},
+  {id:"people", col:"B9. Làm việc với ai · Quốc tịch", t:"Bạn thường làm việc với ai? (sếp, đồng nghiệp, khách hàng, đối tác, nhà cung cấp…) Họ đến từ những nước nào?", type:"area"},
+  {id:"terms", col:"B10. Thuật ngữ chuyên ngành", t:"Có từ chuyên ngành / thuật ngữ nào bạn hay gặp và muốn nói cho trôi chảy không? Liệt kê vài từ", type:"area"},
+  {id:"plan", col:"B11. Kế hoạch 1–2 năm", t:"Trong 1–2 năm tới, bạn có kế hoạch gì trong công việc?", hint:"thăng chức, đổi việc, phỏng vấn công ty nước ngoài, đi công tác…", type:"area"},
+ ]},
+ {title:"PHẦN C · MỘT NGÀY ĐIỂN HÌNH CỦA BẠN", qs:[
+  {id:"day", col:"C12", t:"Hãy kể một ngày làm việc bình thường của bạn, từ lúc thức dậy đến lúc đi ngủ", type:"day",
+   slots:["Buổi sáng (trước giờ làm)","Buổi sáng (giờ làm)","Buổi trưa","Buổi chiều","Sau giờ làm","Buổi tối","Cuối tuần thường làm gì?"]},
+  {id:"commute", col:"C13. Đi làm · Trên đường", t:"Bạn đi làm bằng phương tiện gì? Mất bao lâu? Bạn thường làm gì trên đường đi (nghe nhạc, podcast…)?", type:"text"},
+  {id:"freetime", col:"C14. Thời gian tự học/ngày", t:"Mỗi ngày bạn có khoảng bao nhiêu thời gian rảnh để tự học tiếng Anh? Thường vào lúc nào?", type:"text"},
+ ]},
+ {title:"PHẦN D · TÌNH HUỐNG BẠN CẦN DÙNG TIẾNG ANH", qs:[
+  {id:"situ", col:"D15", t:"Bạn dùng (hoặc sắp phải dùng) tiếng Anh trong các tình huống sau thường xuyên đến mức nào?", type:"grid",
+   scale:["Hằng ngày","Hằng tuần","Thỉnh thoảng","Sắp cần","Không"],
+   rows:["Viết / đọc email công việc","Họp (trực tiếp / online: Zoom, Teams)","Gọi điện thoại với đối tác, khách hàng","Thuyết trình, báo cáo","Đàm phán, thương lượng giá / hợp đồng","Tiếp khách, small talk, ăn uống với đối tác","Giới thiệu sản phẩm / dịch vụ của công ty","Xử lý phàn nàn, giải quyết vấn đề","Phỏng vấn xin việc","Đọc tài liệu chuyên ngành","Đi công tác: sân bay, khách sạn, di chuyển","Du lịch nước ngoài","Nói chuyện với bạn bè / người thân người nước ngoài","Chat, mạng xã hội, xem phim/YouTube"]},
+  {id:"story", col:"D16. Lần gặp khó khăn gần đây", t:"Kể lại 1 lần gần đây bạn phải dùng tiếng Anh mà thấy khó khăn hoặc bối rối. Chuyện gì đã xảy ra?", type:"area"},
+  {id:"top", col:"D17. Tình huống muốn tự tin nhất", t:"Tình huống nào bạn MUỐN tự tin nhất sau khóa học? (chọn 2–3 tình huống quan trọng nhất)", type:"area"},
+ ]},
+ {title:"PHẦN E · MỤC TIÊU HỌC", qs:[
+  {id:"why", col:"E18. Lý do học", t:"Lý do chính bạn học tiếng Anh giao tiếp", hint:"có thể chọn nhiều", type:"checks", other:true,
+   opts:["Phục vụ công việc hiện tại","Thăng tiến / tăng lương","Xin việc ở công ty nước ngoài","Du lịch","Du học / định cư","Giúp con học / dạy con","Tự tin giao tiếp, phát triển bản thân","Chuẩn bị thi chứng chỉ (IELTS, TOEIC…)"]},
+  {id:"goal3m", col:"E19. Mục tiêu sau khóa học", t:"Sau khóa học, bạn muốn làm được điều gì cụ thể bằng tiếng Anh?", hint:"VD: tự tin nói chuyện 10 phút với khách nước ngoài, giới thiệu sản phẩm của công ty", type:"area"},
+  {id:"deadline", col:"E20. Hạn chót", t:"Bạn có hạn chót nào không? (chuyến công tác, buổi phỏng vấn, kỳ thi… vào khi nào?)", type:"text"},
+ ]},
+ {title:"PHẦN F · TRÌNH ĐỘ & KINH NGHIỆM HỌC", qs:[
+  {id:"skills", col:"F21", t:"Tự đánh giá các kỹ năng của bạn (1 = rất yếu · 5 = rất tốt)", type:"grid", scale:["1","2","3","4","5"],
+   rows:["Nghe (hiểu người bản xứ nói)","Nói (phản xạ, trôi chảy)","Phát âm","Đọc","Viết","Từ vựng","Ngữ pháp"]},
+  {id:"history", col:"F22. Quá trình học · Chứng chỉ", t:"Bạn đã học tiếng Anh bao lâu, ở đâu? Đã có chứng chỉ nào chưa (TOEIC, IELTS…, điểm bao nhiêu)?", type:"area"},
+  {id:"hard", col:"F23. Khó khăn khi nói", t:"Điều bạn thấy khó nhất khi nói tiếng Anh", hint:"có thể chọn nhiều", type:"checks", other:true,
+   opts:["Không nghe kịp người khác nói","Biết nhưng không nói ra được (phản xạ chậm)","Thiếu từ vựng","Sợ sai ngữ pháp","Phát âm chưa chuẩn, người khác không hiểu","Ngại, mất tự tin","Không biết bắt đầu / duy trì cuộc nói chuyện","Dịch từ tiếng Việt sang trong đầu"]},
+  {id:"methods", col:"F24. Cách học hiệu quả/không", t:"Những cách học trước đây: cách nào hiệu quả với bạn, cách nào không?", type:"area"},
+ ]},
+ {title:"PHẦN G · SỞ THÍCH & CHỦ ĐỀ MUỐN NÓI CHUYỆN", qs:[
+  {id:"topics", col:"G25. Chủ đề thích", t:"Chọn những chủ đề bạn THÍCH nói chuyện, rồi bấm ★ ở 3 chủ đề bạn thích nhất", type:"checks", other:true, star:3,
+   opts:["Công việc, sự nghiệp","Kinh doanh, khởi nghiệp","Tài chính, đầu tư","Công nghệ, AI, điện thoại","Du lịch, văn hóa các nước","Ẩm thực, nấu ăn","Sức khỏe, thể thao, gym","Phim, nhạc, sách","Gia đình, nuôi dạy con","Thời trang, làm đẹp","Tin tức, xã hội, môi trường","Giáo dục, học tập","Nhà cửa, bất động sản","Thú cưng, thiên nhiên","Tâm lý, phát triển bản thân","Xe cộ, mua sắm"]},
+  {id:"hobby", col:"G26. Sở thích cụ thể", t:"Sở thích, thói quen của bạn lúc rảnh (môn thể thao, game, phim/series, ca sĩ, YouTuber, podcast… ghi tên cụ thể càng tốt)", type:"area"},
+  {id:"avoid", col:"G27. Chủ đề không muốn nói", t:"Có chủ đề nào bạn KHÔNG muốn nói đến trong lớp không?", type:"text"},
+ ]},
+ {title:"PHẦN H · CÁCH HỌC BẠN MONG MUỐN", qs:[
+  {id:"focus", col:"H28. Muốn tập trung", t:"Trong buổi học, bạn muốn dành nhiều thời gian nhất cho", hint:"chọn tối đa 3", type:"checks", other:true, max:3,
+   opts:["Luyện nói, nhập vai tình huống thật","Phát âm, ngữ điệu","Từ vựng & mẫu câu theo công việc","Ngữ pháp ứng dụng","Nghe (video, podcast, hội thoại thật)","Viết email / tin nhắn"]},
+  {id:"activity", col:"H29. Hoạt động trên lớp thích", t:"Trên lớp, bạn thích những hoạt động nào?", hint:"có thể chọn nhiều", type:"checks", other:true,
+   opts:["Luyện nói theo cặp","Thảo luận nhóm nhỏ (3–4 bạn)","Nhập vai tình huống trước lớp","Trò chơi, thi đua giữa các nhóm","Thuyết trình ngắn trước lớp","Tranh luận (debate) về một chủ đề","Nghe cô giảng, ghi chép mẫu câu"]},
+  {id:"speakfront", col:"H30. Nói trước cả lớp", t:"Khi phải nói tiếng Anh trước cả lớp, bạn thấy thế nào?", type:"radio",
+   opts:["Thoải mái, thích được nói nhiều","Hơi ngại nhưng vẫn muốn thử","Rất ngại, muốn tập theo cặp/nhóm trước","Chỉ muốn nói khi được chuẩn bị trước"]},
+  {id:"correct", col:"H31. Cách sửa lỗi", t:"Khi bạn nói sai, bạn muốn cô:", type:"radio",
+   opts:["Sửa ngay lập tức","Để bạn nói hết rồi sửa cuối phần","Tổng hợp lỗi chung của cả lớp và sửa cuối buổi","Nhắn riêng cho mình sau buổi học"]},
+  {id:"hw", col:"H32. Bài tập về nhà", t:"Bài tập về nhà", type:"radio",
+   opts:["Mỗi buổi đều có, khoảng 15–20 phút","Nhẹ nhàng, 5–10 phút","Ít thôi, mình bận","Càng nhiều càng tốt"]},
+  {id:"hwtype", col:"H33. Dạng bài tập thích", t:"Hình thức bài tập bạn thích", hint:"có thể chọn nhiều", type:"checks", other:true,
+   opts:["Flashcard / quiz trên điện thoại","Ghi âm giọng nói gửi cô","Viết đoạn ngắn / email","Xem video rồi trả lời câu hỏi","File PDF / Word in ra làm"]},
+  {id:"extra", col:"H34. Mong muốn thêm", t:"Bạn có mong muốn hay lưu ý gì thêm với cô không?", type:"area"},
+ ]},
+ {title:"PHẦN I · VIẾT NGẮN BẰNG TIẾNG ANH (để cô nắm trình độ)",
+  note:"Hãy tự viết, KHÔNG dùng Google Dịch hay AI nhé. Sai cũng không sao, cô cần thấy cách bạn diễn đạt thật.", qs:[
+  {id:"w1", col:"I35. Introduce yourself", t:"Introduce yourself: Who are you? What do you do? What do you like doing in your free time?", type:"area", rows:5},
+  {id:"w2", col:"I36. Describe your job", t:"Describe your job: What do you do on a normal working day? What do you like or dislike about your job?", type:"area", rows:5},
+  {id:"w3", col:"I37. Why improve English", t:"Why do you want to improve your English? What do you want to be able to do after this course?", type:"area", rows:4},
+ ]},
+];
+
+const LS_KEY = "gt-lop-khaosat-v1";
+const f = document.getElementById("f");
+let n = 0;
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+function render(){
+  let h = "";
+  PARTS.forEach((p,pi)=>{
+    h += `<section class="part"><h2>${p.title}</h2>${p.note?`<div class="note">${p.note}</div>`:""}`;
+    p.qs.forEach(q=>{
+      if(!q.nonum) n++; q.n = n;
+      const head = `${q.nonum?"":`<span class="n">${n}.</span>`}${esc(q.t)}${q.req?' <span class="req">*</span>':''}${q.hint?`<span class="hint">(${esc(q.hint)})</span>`:""}`;
+      if(q.type==="text"||q.type==="tel"||q.type==="email"){
+        h += `<div class="q"><label class="t" for="${q.id}">${head}</label><input type="${q.type==='text'?'text':q.type}" id="${q.id}" name="${q.id}" ${q.req?'required':''}></div>`;
+      } else if(q.type==="area"){
+        h += `<div class="q"><label class="t" for="${q.id}">${head}</label><textarea id="${q.id}" name="${q.id}" rows="${q.rows||3}"></textarea></div>`;
+      } else if(q.type==="checks"||q.type==="radio"){
+        const it = q.type==="checks"?"checkbox":"radio";
+        h += `<div class="q" data-q="${q.id}"><div class="t">${head}</div><div class="opts">`;
+        q.opts.forEach((o,i)=>{
+          h += `<label class="opt"><input type="${it}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span>${q.star?`<button type="button" class="star" data-q="${q.id}" data-v="${esc(o)}" title="Thích nhất">★</button>`:""}</label>`;
+        });
+        if(q.other) h += `<label class="opt"><input type="${it}" name="${q.id}" value="${OTHER}"><span>${OTHER}…</span></label>`;
+        h += `</div>${q.other?`<input type="text" class="other" name="${q.id}__other" placeholder="Nếu chọn Khác, ghi rõ ở đây">`:""}</div>`;
+      } else if(q.type==="grid"){
+        h += `<div class="q grid"><div class="t">${head}</div>`;
+        q.rows.forEach((r,ri)=>{
+          h += `<div class="row"><div class="rl">${esc(r)}</div><div class="chips">`;
+          q.scale.forEach(s=>{ h += `<label class="chip"><input type="radio" name="${q.id}_${ri}" value="${esc(s)}"><span>${esc(s)}</span></label>`; });
+          h += `</div></div>`;
+        });
+        h += `</div>`;
+      } else if(q.type==="day"){
+        h += `<div class="q day"><div class="t">${head}</div>`;
+        q.slots.forEach((s,si)=>{ h += `<div class="slot"><b>${esc(s)}</b><textarea name="${q.id}_${si}" rows="2"></textarea></div>`; });
+        h += `</div>`;
+      }
+    });
+    h += `</section>`;
+  });
+  h += `<div class="submit"><button type="submit" id="btn">Gửi phiếu cho cô ✉️</button><div class="msg" id="msg"></div></div>`;
+  f.innerHTML = h;
+}
+render();
+if(!SCRIPT_URL) document.getElementById("cfgwarn").style.display="block";
+
+/* ---- star (top 3) ---- */
+let stars = {};
+f.addEventListener("click", e=>{
+  const b = e.target.closest(".star"); if(!b) return;
+  e.preventDefault();
+  const q = b.dataset.q, v = b.dataset.v, lim = PARTS.flatMap(p=>p.qs).find(x=>x.id===q).star;
+  stars[q] = stars[q]||[];
+  if(stars[q].includes(v)) stars[q] = stars[q].filter(x=>x!==v);
+  else { if(stars[q].length>=lim){ alert(`Chỉ chọn tối đa ${lim} chủ đề thích nhất nhé.`); return; } stars[q].push(v);
+         const cb = b.parentElement.querySelector("input"); cb.checked = true; }
+  paintStars(); save();
+});
+function paintStars(){ f.querySelectorAll(".star").forEach(b=>b.classList.toggle("on",(stars[b.dataset.q]||[]).includes(b.dataset.v))); }
+
+/* ---- max checks ---- */
+f.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.type==="checkbox"){
+    const q = PARTS.flatMap(p=>p.qs).find(x=>x.id===t.name);
+    if(q && q.max && t.checked && f.querySelectorAll(`input[name="${q.id}"]:checked`).length>q.max){ t.checked=false; alert(`Câu này chọn tối đa ${q.max} mục nhé.`); }
+    if(q && q.star && !t.checked && stars[q.id]){ stars[q.id]=stars[q.id].filter(x=>x!==t.value); paintStars(); }
+  }
+  save();
+});
+f.addEventListener("input", save);
+
+/* ---- autosave (localStorage; bỏ qua nếu trình duyệt chặn) ---- */
+let tmr;
+function save(){
+  progress();
+  clearTimeout(tmr);
+  tmr = setTimeout(()=>{
+    const d = {v:{},c:{},stars};
+    f.querySelectorAll("input,textarea").forEach(el=>{
+      if(el.type==="checkbox"||el.type==="radio"){ if(el.checked) d.c[el.name+"|"+el.value]=1; }
+      else if(el.value) d.v[el.name]=el.value;
+    });
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(d)); document.getElementById("saved").textContent="Đã tự lưu ✓"; }catch(_){}
+  }, 400);
+}
+function load(){
+  let d; try{ d = JSON.parse(localStorage.getItem(LS_KEY)||"null"); }catch(_){}
+  if(!d) return;
+  f.querySelectorAll("input,textarea").forEach(el=>{
+    if(el.type==="checkbox"||el.type==="radio") el.checked = !!d.c[el.name+"|"+el.value];
+    else if(d.v[el.name]) el.value = d.v[el.name];
+  });
+  stars = d.stars||{}; paintStars();
+}
+load();
+
+/* ---- progress ---- */
+function answered(q){
+  if(q.type==="grid") return q.rows.some((_,i)=>f.querySelector(`input[name="${q.id}_${i}"]:checked`));
+  if(q.type==="day") return q.slots.some((_,i)=>f.elements[`${q.id}_${i}`].value.trim());
+  if(q.type==="checks"||q.type==="radio") return !!f.querySelector(`input[name="${q.id}"]:checked`);
+  return !!f.elements[q.id].value.trim();
+}
+function progress(){
+  const all = PARTS.flatMap(p=>p.qs), done = all.filter(answered).length, p = Math.round(done/all.length*100);
+  document.getElementById("pct").textContent = p+"%";
+  document.getElementById("barfill").style.width = p+"%";
+}
+progress();
+
+/* ---- collect → [[cột, giá trị], ...] ---- */
+function collect(){
+  const out = [];
+  PARTS.forEach(p=>p.qs.forEach(q=>{
+    if(q.type==="grid"){ q.rows.forEach((r,i)=>{ const c=f.querySelector(`input[name="${q.id}_${i}"]:checked`); out.push([`${q.col}. ${r}`, c?c.value:""]); }); return; }
+    if(q.type==="day"){ q.slots.forEach((s,i)=>out.push([`${q.col}. ${s}`, f.elements[`${q.id}_${i}`].value.trim()])); return; }
+    if(q.type==="checks"||q.type==="radio"){
+      let vals = [...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>x.value);
+      const oth = q.other ? f.elements[q.id+"__other"].value.trim() : "";
+      vals = vals.map(v=> v===OTHER ? (oth?`Khác: ${oth}`:"Khác") : v);
+      if(oth && !vals.some(v=>v.startsWith("Khác"))) vals.push(`Khác: ${oth}`);
+      out.push([q.col, vals.join("; ")]);
+      if(q.star) out.push([q.col.replace(/\..*/,"")+". ★ Thích nhất", (stars[q.id]||[]).join("; ")]);
+      return;
+    }
+    out.push([q.col, f.elements[q.id].value.trim()]);
+  }));
+  return out;
+}
+
+/* ---- submit ---- */
+f.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const msg = document.getElementById("msg"), btn = document.getElementById("btn");
+  msg.textContent = "";
+  f.querySelectorAll(".invalid").forEach(x=>x.classList.remove("invalid"));
+  const miss = [...f.querySelectorAll("[required]")].filter(el=>!el.value.trim());
+  if(miss.length){ miss.forEach(el=>el.classList.add("invalid")); miss[0].focus(); msg.textContent="Bạn điền giúp cô Họ tên, Số điện thoại/Zalo và Lớp đang học nhé."; return; }
+  if(!SCRIPT_URL){ msg.textContent="Phiếu chưa được kết nối với Google Sheet. Bạn báo cô giúp nhé!"; return; }
+  btn.disabled = true; btn.textContent = "Đang gửi…";
+  const payload = { form:"lop", name:f.elements.name.value.trim(), answers: collect(), ua: navigator.userAgent };
+  try{
+    await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+    try{ localStorage.removeItem(LS_KEY); }catch(_){}
+    f.style.display="none"; document.querySelector(".intro").style.display="none";
+    document.getElementById("done").style.display="block"; window.scrollTo(0,0);
+  }catch(err){
+    btn.disabled=false; btn.textContent="Gửi phiếu cho cô ✉️";
+    msg.textContent="Chưa gửi được (mạng yếu?). Câu trả lời vẫn được lưu, bạn thử bấm Gửi lại nhé.";
+  }
+});
+</script>
+</body>
+</html>
